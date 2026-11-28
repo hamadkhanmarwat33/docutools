@@ -33,18 +33,30 @@
       var result = await DocuToolsCompress.compressPdf(bytes, level, function (p) { DT.setProgress(p, 'Compressing…'); });
       DT.setProgress(100, 'Done');
       var pct = result.reductionPct;
-      var pctText = pct >= 1 ? pct.toFixed(1) + '%' : 'less than 1%';
+      // Signed size change — never hide growth behind "less than 1%".
+      var changeText = result.grew
+        ? '+' + result.changePct.toFixed(1) + '% larger (' + DT.formatBytes(result.outputBytes - result.originalBytes) + ' larger)'
+        : (pct >= 1
+          ? '-' + pct.toFixed(1) + '% (' + DT.formatBytes(result.originalBytes - result.outputBytes) + ' saved)'
+          : 'less than 1% smaller');
       var html = '<table class="stat-table">' +
         '<tr><th>Original size</th><td>' + DT.formatBytes(result.originalBytes) + '</td></tr>' +
         '<tr><th>Compressed size</th><td>' + DT.formatBytes(result.outputBytes) + '</td></tr>' +
-        '<tr><th>Reduction</th><td>' + pctText + (pct >= 1 ? ' (' + DT.formatBytes(result.originalBytes - result.outputBytes) + ' saved)' : '') + '</td></tr>' +
+        '<tr><th>Size change</th><td>' + changeText + '</td></tr>' +
         '<tr><th>Pages</th><td>' + result.pageCount + '</td></tr></table>' +
         '<p>' + result.notes.join(' ') + '</p>';
       DT.showResult(html);
-      if (pct < 1) DT.showAlert('warning', 'This file could not be compressed further — the output is essentially the same size as the original. Text-heavy PDFs usually shrink 10–30%; scanned or image-heavy PDFs usually shrink only 0–8% because their images are stored unchanged.');
+      if (result.grew) DT.showAlert('warning', 'The compressed file is actually ' + result.changePct.toFixed(1) + '% LARGER than the original (' + DT.formatBytes(result.originalBytes) + ' → ' + DT.formatBytes(result.outputBytes) + '). Re-saving a tiny, already-compact PDF can add overhead. The download below gives you the original file instead — it is the smaller file.');
+      else if (pct < 1) DT.showAlert('warning', 'This file could not be compressed further — the output is essentially the same size as the original. Text-heavy PDFs usually shrink 10–30%; scanned or image-heavy PDFs usually shrink only 0–8% because their images are stored unchanged.');
       var dl = document.getElementById('downloadBtn');
       dl.hidden = false;
-      dl.onclick = function () { DT.downloadBytes(result.bytes, 'compressed.pdf'); };
+      if (result.grew) {
+        dl.textContent = 'Download original PDF';
+        dl.onclick = function () { DT.downloadBytes(bytes, DT.files[0].name); };
+      } else {
+        dl.textContent = 'Download';
+        dl.onclick = function () { DT.downloadBytes(result.bytes, 'compressed.pdf'); };
+      }
 
     } catch (err) {
       DT.setProgress(0, '');

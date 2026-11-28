@@ -14,11 +14,17 @@
  *
  * Realistic expectations (researcher-verified): text-heavy PDFs typically
  * shrink ~10–30%; scanned / image-heavy PDFs typically shrink ~0–8%,
- * because the embedded images are preserved byte-for-byte. The calling
- * page ALWAYS shows the real original bytes, output bytes and % reduction,
- * and when the reduction is under 1% it says plainly: "This file could not
- * be compressed further — …". No result is ever labelled "lossless" or
- * given a fake saving.
+ * because the embedded images are preserved byte-for-byte. Re-saving can
+ * also make a file LARGER — tiny, already-compact PDFs can grow (e.g. an
+ * 883 B PDF re-saved at 1,174 B, +33%), because object-stream overhead
+ * exceeds the saving. The engine therefore reports the REAL signed size
+ * change (changePct, negative = smaller, positive = larger) and a `grew`
+ * flag; calling pages must display it honestly and offer the original
+ * file for download when the output grew. The calling page ALWAYS shows
+ * the real original bytes, output bytes and signed % change, and when the
+ * reduction is under 1% (and the file did not grow) it says plainly:
+ * "This file could not be compressed further — …". No result is ever
+ * labelled "lossless" or given a fake saving.
  *
  * Presets (each page states exactly what its preset does):
  *  balanced   — re-save with object streams, metadata kept.
@@ -94,13 +100,22 @@
     var reductionPct = originalBytes > 0
       ? ((originalBytes - outputBytes) / originalBytes) * 100
       : 0;
+    // Signed size change: negative = smaller (good), positive = LARGER.
+    // reductionPct alone hides growth — a +33% file previously displayed
+    // as "less than 1%" reduction. Callers must use changePct / grew.
+    var changePct = originalBytes > 0
+      ? ((outputBytes - originalBytes) / originalBytes) * 100
+      : 0;
+    var grew = outputBytes > originalBytes;
 
     var notes = [];
     notes.push('Embedded images were preserved unchanged — this tool cannot recompress images, so image-heavy PDFs shrink very little.');
     if (!usedObjectStreams) {
       notes.push('The plain re-save was smaller than the object-stream version, so it was used.');
     }
-    if (reductionPct < 1) {
+    if (grew) {
+      notes.push('The re-saved file is ' + (outputBytes - originalBytes) + ' bytes (' + changePct.toFixed(1) + '%) LARGER than the original — re-saving a tiny, already-compact PDF can add overhead. Keep the original file; it is the smaller one.');
+    } else if (reductionPct < 1) {
       notes.push('This file could not be compressed further — the output is essentially the same size as the original. Text-heavy PDFs usually shrink 10–30%; scanned or image-heavy PDFs usually shrink only 0–8% because their images are stored unchanged.');
     } else if (reductionPct < 10) {
       notes.push('A small saving is normal for this file — most of its size is likely embedded images, which this tool preserves unchanged.');
@@ -113,6 +128,8 @@
       originalBytes: originalBytes,
       outputBytes: outputBytes,
       reductionPct: reductionPct,
+      changePct: changePct,
+      grew: grew,
       imagesProcessed: 0, // kept for API compatibility; images are never recompressed
       imagesSkipped: 0,
       imagesKept: 0,

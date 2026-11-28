@@ -20,7 +20,7 @@
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; PDF to Word</nav>
 <h1>PDF to Word</h1>
 <p class="lede">Turn a PDF into an editable .docx file. Text is extracted page by page, with large text recognised as headings.</p>
-<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> This is TEXT extraction, not a layout clone. Complex layouts, tables, columns and multi-column text may need manual tidying. Scanned / image-only PDFs contain no extractable text: if fewer than ~50 characters are found, you get a clear warning and the DOCX contains a notice page instead of invented text. No OCR is attempted in this version.</div>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> This is TEXT extraction, not a layout clone. Complex layouts, tables, columns and multi-column text may need manual tidying. Scanned / image-only PDFs contain no extractable text: if no extractable text is found at all (0 characters), you get a clear warning and the DOCX contains a notice page instead of invented text. Short PDFs with real text convert normally. No OCR is attempted in this version.</div>
 <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
 <p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
 <p class="dropzone-sub">PDF files only &middot; Max 50 MB per file</p>

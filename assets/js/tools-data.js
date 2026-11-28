@@ -124,6 +124,22 @@ window.TOOLS = [
     "pastel": "pastel-blue"
   },
   {
+    "slug": "image-to-pdf",
+    "title": "Image to PDF",
+    "description": "Turn JPG and PNG images into PDF documents.",
+    "category": "Conversion",
+    "keywords": [
+      "image",
+      "jpg",
+      "jpeg",
+      "png",
+      "picture",
+      "photo"
+    ],
+    "icon": "image",
+    "pastel": "pastel-purple"
+  },
+  {
     "slug": "merge-pdf",
     "title": "Merge PDF",
     "description": "Combine multiple PDF files into one.",

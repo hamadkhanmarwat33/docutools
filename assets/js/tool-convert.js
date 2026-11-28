@@ -5,8 +5,12 @@
  * Honest limits (each calling page repeats them in its limitations box):
  *  - PDF -> Word/Excel is TEXT extraction: layout, tables, columns and
  *    scanned (image-only) pages cannot be reconstructed faithfully.
- *    Scanned PDFs (< ~50 extractable characters) get a notice page in the
- *    DOCX instead of invented text, and a clear warning in the UI.
+ *    A PDF is treated as scanned ONLY when it has zero extractable
+ *    characters (totalChars === 0, i.e. every page has no text). Short-text
+ *    PDFs convert normally — a previous <50-char threshold wrongly
+ *    discarded real text (e.g. a 48-char, 2-page PDF got only the OCR
+ *    notice). Scanned PDFs get a notice page in the DOCX instead of
+ *    invented text, and a clear warning in the UI.
  *  - Word/PowerPoint -> PDF is TEXT-BASED: formatting, images, tables,
  *    charts, animations and slide layouts are simplified, not preserved.
  *  - Excel -> PDF renders values only: macros, formulas (values shown as
@@ -67,7 +71,7 @@
     var totalChars = totalExtractedChars(extracted);
     var docxLib = window.docx;
     var children = [];
-    if (totalChars < 50) {
+    if (totalChars === 0) {
       children.push(new docxLib.Paragraph({
         children: [new docxLib.TextRun({ text: 'Scanned / image-only PDF — no extractable text', bold: true, size: 28 })],
         heading: docxLib.HeadingLevel.HEADING_1
@@ -108,7 +112,7 @@
       blob: blob,
       numPages: extracted.numPages,
       totalChars: totalChars,
-      isScanned: totalChars < 50
+      isScanned: totalChars === 0
     };
   }
 
@@ -167,7 +171,7 @@
     var buf = await workbook.xlsx.writeBuffer();
     var blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     if (progressCb) progressCb(100);
-    return { blob: blob, numPages: extracted.numPages, totalChars: totalChars, rows: rows.length, isScanned: totalChars < 50 };
+    return { blob: blob, numPages: extracted.numPages, totalChars: totalChars, rows: rows.length, isScanned: totalChars === 0 };
   }
 
   /* ---------- PDF -> JPG/PNG images ---------- */
