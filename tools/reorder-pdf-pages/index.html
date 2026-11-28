@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reorder PDF Pages — Free, In-Browser &mdash; DocuTools</title>
+<meta name="description" content="Rearrange the pages of a PDF by dragging thumbnails in your browser, then download the reordered PDF. Free, no upload.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/reorder-pdf-pages/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Reorder PDF Pages — Free, In-Browser &mdash; DocuTools">
+<meta property="og:description" content="Rearrange the pages of a PDF by dragging thumbnails in your browser, then download the reordered PDF. Free, no upload.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/reorder-pdf-pages/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; Reorder PDF Pages</nav>
+<h1>Reorder PDF Pages</h1>
+<p class="lede">Drag pages into a new order — or use the ↑ / ↓ buttons — then download the reordered PDF.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> Page previews are rendered in your browser (pdf.js) and the output is built locally (@cantoo/pdf-lib). Password-protected or corrupted PDFs cannot be opened. Rotations are added on top of any rotation the page already has. The original file is never modified.</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">PDF files only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+<p class="file-count" id="orgSummary">Choose a PDF to see its pages.</p><div class="page-grid" id="pageGrid"></div>
+<fieldset class="options"><legend>Options</legend>
+<p>The page controls above are the options — no separate settings are needed. Click <strong>Apply</strong> when the pages look right.</p>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">Apply & Download</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add one PDF file (max 50 MB) — a thumbnail of every page appears.</li>
+<li>Drag pages into the order you want (or use ↑ / ↓).</li>
+<li>Click <strong>Apply & Download</strong>.</li>
+<li>Download the reordered PDF.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>Does dragging work on mobile?</dt>
+<dd>Yes — the ↑ / ↓ buttons work everywhere; drag-and-drop works with a mouse or touch where the browser supports it.</dd>
+<dt>Can I also delete or rotate pages here?</dt>
+<dd>This page only reorders. Use Organize PDF to combine reordering with deleting, rotating and extracting.</dd>
+<dt>Is my file uploaded?</dt>
+<dd>No. Everything runs in your browser.</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../organize-pdf/">Organize PDF</a></li>
+<li><a href="../rotate-pdf-pages/">Rotate PDF Pages</a></li>
+<li><a href="../extract-pdf-pages/">Extract PDF Pages</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-organize.js"></script>
+<script src="../../assets/js/tool-pdf.js"></script>
+<script src="../../assets/js/tool-reorder-pdf-pages.js"></script>
+</body>
+</html>

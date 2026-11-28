@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to Excel Converter — Free, In-Browser &mdash; DocuTools</title>
+<meta name="description" content="Convert PDF tables to a real Excel (.xlsx) spreadsheet in your browser. Heuristic table reconstruction, honestly disclosed. Free, no upload.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/pdf-to-excel/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="PDF to Excel Converter — Free, In-Browser &mdash; DocuTools">
+<meta property="og:description" content="Convert PDF tables to a real Excel (.xlsx) spreadsheet in your browser. Heuristic table reconstruction, honestly disclosed. Free, no upload.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/pdf-to-excel/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; PDF to Excel</nav>
+<h1>PDF to Excel</h1>
+<p class="lede">Turn PDF pages into a real .xlsx spreadsheet. Lines are split into columns on wide spacing — a heuristic, disclosed honestly below.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> Table reconstruction is HEURISTIC: each text line is split into cells on 2+ spaces or tabs. Real tables usually come out usable; complex layouts, merged cells and multi-line cells will need manual cleanup. Scanned / image-only PDFs contain no extractable text — you get a warning and a spreadsheet noting that, not invented rows. No OCR is attempted in this version.</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">PDF files only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+
+<fieldset class="options"><legend>Options</legend>
+<p>No options to choose — every page becomes rows in one worksheet (“PDF data”), with a blank row between pages. Columns are split heuristically on wide spacing.</p>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">Convert to Excel</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add one PDF file (max 50 MB).</li>
+<li>Click <strong>Convert to Excel</strong>.</li>
+<li>Download the .xlsx file and check the columns — heuristic splits may need tidying.</li>
+<li>Open it in Excel, Google Sheets or LibreOffice Calc.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>How are columns decided?</dt>
+<dd>Heuristically: a line is split wherever there are 2 or more spaces, or a tab. That works well for clean tables and poorly for ragged text — the page says so, and you should verify the result.</dd>
+<dt>My PDF is a scan. What happens?</dt>
+<dd>You get a warning and a spreadsheet that says no extractable text was found. No rows are invented, and no OCR is attempted in this version.</dd>
+<dt>Is my file uploaded?</dt>
+<dd>No. Extraction (pdf.js) and spreadsheet generation (ExcelJS) both run in your browser.</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../pdf-to-word/">PDF to Word</a></li>
+<li><a href="../excel-to-pdf/">Excel to PDF</a></li>
+<li><a href="../pdf-to-jpg/">PDF to JPG</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-convert.js"></script>
+<script src="../../assets/js/tool-pdf-to-excel.js"></script>
+</body>
+</html>

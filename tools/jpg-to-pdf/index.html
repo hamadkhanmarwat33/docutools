@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPG to PDF Converter — Free, In-Browser &mdash; DocuTools</title>
+<meta name="description" content="Convert JPG images to a PDF in your browser. Reorder pages, choose orientation, page size and margins. Free, no upload.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/jpg-to-pdf/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="JPG to PDF Converter — Free, In-Browser &mdash; DocuTools">
+<meta property="og:description" content="Convert JPG images to a PDF in your browser. Reorder pages, choose orientation, page size and margins. Free, no upload.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/jpg-to-pdf/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; JPG to PDF</nav>
+<h1>JPG to PDF</h1>
+<p class="lede">Turn JPG images into a real PDF — one image per page, in the order you choose.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> Images are embedded at their original quality (JPEG/PNG bytes are not recompressed). A “Fit to image” page is sized to the image itself; A4/Letter pages scale the image down to fit (never up). PNG images with transparency are flattened onto a white page. Each file must be under 50 MB.</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">JPG images only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+
+<fieldset class="options"><legend>Options</legend>
+<div class="field"><label for="orientationSel">Orientation</label><select id="orientationSel"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+<div class="field"><label for="pageSizeSel">Page size</label><select id="pageSizeSel"><option value="A4">A4</option><option value="Letter">Letter</option><option value="fit">Fit to image</option></select></div>
+<div class="field"><label for="marginsSel">Margins</label><select id="marginsSel"><option value="small">Small</option><option value="none">None</option><option value="large">Large</option></select></div>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">Create PDF</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add one or more JPG images (max 50 MB each).</li>
+<li>Reorder them with the ↑ / ↓ buttons — the first image becomes page 1.</li>
+<li>Choose orientation, page size and margins, then click <strong>Create PDF</strong>.</li>
+<li>Download the PDF.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>Are my images recompressed?</dt>
+<dd>No — the original JPEG/PNG bytes are embedded unchanged, so there is no quality loss from this tool.</dd>
+<dt>What does “Fit to image” do?</dt>
+<dd>It makes each PDF page exactly the size of its image (plus margins), instead of fitting the image onto an A4 or Letter page.</dd>
+<dt>Is my file uploaded?</dt>
+<dd>No. The PDF is built in your browser with @cantoo/pdf-lib. Your images never leave your device.</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../merge-pdf/">Merge PDF</a></li>
+<li><a href="../compress-pdf/">Compress PDF</a></li>
+<li><a href="../png-to-pdf/">PNG to PDF</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-convert.js"></script>
+<script src="../../assets/js/tool-jpg-to-pdf.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compress PDF Online — Free PDF Size Reducer &mdash; DocuTools</title>
+<meta name="description" content="Reduce PDF file size in your browser. Honest re-save compression with real before/after sizes shown — no fake savings. Free, no account, no upload.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/compress-pdf/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Compress PDF Online — Free PDF Size Reducer &mdash; DocuTools">
+<meta property="og:description" content="Reduce PDF file size in your browser. Honest re-save compression with real before/after sizes shown — no fake savings. Free, no account, no upload.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/compress-pdf/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; Compress PDF</nav>
+<h1>Compress PDF</h1>
+<p class="lede">Make your PDF smaller by re-saving it efficiently and removing metadata. You always see the real sizes — if a file cannot shrink, we say so.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> This tool re-saves your PDF with compressed object streams and, depending on the level, removes document metadata. It does NOT recompress embedded images — @cantoo/pdf-lib cannot re-encode image data — so image-heavy or scanned PDFs typically shrink only 0–8%, while text-heavy PDFs usually shrink 10–30%. The result always shows the real before/after sizes; if the saving is under 1% we say so plainly.</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">PDF files only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+
+<fieldset class="options"><legend>Options</legend>
+<div class="field"><label>Compression level</label><div class="radio-row">
+<label><input type="radio" name="level" value="balanced" checked> Balanced</label>
+<label><input type="radio" name="level" value="strong"> Strong</label>
+<label><input type="radio" name="level" value="maximum"> Maximum</label>
+</div><p class="hint">Balanced: re-save, metadata kept. Strong: re-save + remove metadata. Maximum: re-save + remove metadata + keep the smaller of two serialisations.</p></div>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">Compress PDF</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add one PDF file (max 50 MB).</li>
+<li>Choose a compression level.</li>
+<li>Click <strong>Compress PDF</strong>.</li>
+<li>Check the real before/after sizes, then download the compressed file.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>Why did my PDF barely shrink?</dt>
+<dd>Most of the file's size is probably embedded images. This compressor preserves images byte-for-byte (pdf-lib cannot recompress them), so image-heavy and scanned PDFs usually shrink only 0–8%. Text-heavy PDFs usually shrink 10–30%.</dd>
+<dt>Is the compression lossless?</dt>
+<dd>The PDF structure is re-saved and metadata may be removed, but page content — including images — is preserved unchanged. Nothing is re-encoded at a lower quality.</dd>
+<dt>What exactly does each level do?</dt>
+<dd>Balanced re-saves with compressed object streams and keeps metadata. Strong also removes metadata. Maximum additionally keeps the smaller of two serialisations (with and without object streams).</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../optimize-pdf-for-web/">Optimize PDF for Web</a></li>
+<li><a href="../reduce-pdf-image-size/">Reduce PDF Image Size</a></li>
+<li><a href="../merge-pdf/">Merge PDF</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-compress.js"></script>
+<script src="../../assets/js/tool-compress-pdf.js"></script>
+</body>
+</html>

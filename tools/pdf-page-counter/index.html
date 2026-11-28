@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Page Counter — Free, Count PDF Pages Online &mdash; DocuTools</title>
+<meta name="description" content="Count the pages in a PDF instantly in your browser, with file size and per-page dimensions. Cross-checked by two engines. Free, no upload.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/pdf-page-counter/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="PDF Page Counter — Free, Count PDF Pages Online &mdash; DocuTools">
+<meta property="og:description" content="Count the pages in a PDF instantly in your browser, with file size and per-page dimensions. Cross-checked by two engines. Free, no upload.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/pdf-page-counter/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; PDF Page Counter</nav>
+<h1>PDF Page Counter</h1>
+<p class="lede">Find out exactly how many pages a PDF has — plus its size and each page's dimensions.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> Only real PDF files are accepted. Password-protected or corrupted PDFs cannot be counted. The count is produced by @cantoo/pdf-lib and independently cross-checked with pdf.js; if the two ever disagree, the result says so.</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">PDF files only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+
+<fieldset class="options"><legend>Options</legend>
+<p>No options — the count, file size and per-page dimensions are shown for the whole file.</p>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">Count Pages</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add one PDF file (max 50 MB).</li>
+<li>Click <strong>Count Pages</strong>.</li>
+<li>Read the page count, file size and per-page sizes below.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>How is the count verified?</dt>
+<dd>Two independent engines count the pages — @cantoo/pdf-lib and pdf.js. If they disagree, the result says so instead of silently picking one.</dd>
+<dt>Does it count blank pages?</dt>
+<dd>Yes — every page in the file is counted, including blank ones.</dd>
+<dt>Is my file uploaded?</dt>
+<dd>No. Counting runs entirely in your browser.</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../pdf-metadata-viewer/">PDF Metadata Viewer</a></li>
+<li><a href="../pdf-page-size-checker/">PDF Page Size Checker</a></li>
+<li><a href="../split-pdf/">Split PDF</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-pdf.js"></script>
+<script src="../../assets/js/tool-pdf-page-counter.js"></script>
+</body>
+</html>

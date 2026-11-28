@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merge PDF Files Online — Free, No Upload &mdash; DocuTools</title>
+<meta name="description" content="Merge multiple PDF files into one PDF in your browser. Reorder pages, then download the merged PDF. Free, no account, files never leave your device.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/merge-pdf/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Merge PDF Files Online — Free, No Upload &mdash; DocuTools">
+<meta property="og:description" content="Merge multiple PDF files into one PDF in your browser. Reorder pages, then download the merged PDF. Free, no account, files never leave your device.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/merge-pdf/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; Merge PDF</nav>
+<h1>Merge PDF</h1>
+<p class="lede">Combine several PDF files into a single PDF, in the order you choose. The merge runs entirely in your browser.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> Only real PDF files are accepted (checked by file contents, not just the extension). Password-protected or corrupted PDFs cannot be merged. The merged file keeps each source page as-is; bookmarks and form fields are not carried over.</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">PDF files only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+
+<fieldset class="options"><legend>Options</legend>
+<p>Drag the files in the list above into the order you want them merged (use the ↑ / ↓ buttons). The first file's first page becomes page 1 of the merged PDF.</p>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">Merge PDFs</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add two or more PDF files with drag & drop or Browse.</li>
+<li>Reorder them with the ↑ / ↓ buttons.</li>
+<li>Click <strong>Merge PDFs</strong> and wait for the result.</li>
+<li>Download <strong>merged.pdf</strong>.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>Is there a page limit?</dt>
+<dd>No page limit is set by this tool, but each file must be under 50 MB and very large merges may be slow on low-memory devices.</dd>
+<dt>Will my files be uploaded?</dt>
+<dd>No. The merge runs in your browser with @cantoo/pdf-lib. Your files are never sent to a server.</dd>
+<dt>Why did merging fail?</dt>
+<dd>The most common cause is a password-protected or damaged PDF. Remove the password or repair the file first, then try again.</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../split-pdf/">Split PDF</a></li>
+<li><a href="../compress-pdf/">Compress PDF</a></li>
+<li><a href="../organize-pdf/">Organize PDF</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-pdf.js"></script>
+<script src="../../assets/js/tool-merge-pdf.js"></script>
+</body>
+</html>

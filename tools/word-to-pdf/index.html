@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word to PDF Converter — Free, In-Browser &mdash; DocuTools</title>
+<meta name="description" content="Convert a Word (.docx) document to PDF in your browser. Text-based conversion — formatting, images, tables and charts are simplified, never faked as pixel-perfect.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/word-to-pdf/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Word to PDF Converter — Free, In-Browser &mdash; DocuTools">
+<meta property="og:description" content="Convert a Word (.docx) document to PDF in your browser. Text-based conversion — formatting, images, tables and charts are simplified, never faked as pixel-perfect.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/word-to-pdf/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; Word to PDF</nav>
+<h1>Word to PDF</h1>
+<p class="lede">Turn a .docx document into a real PDF. Text-based conversion — honest about what it keeps.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> TEXT-BASED PDF — formatting, images, tables and charts are simplified; this is not a pixel-perfect Word conversion. Headings (H1–H3), paragraphs and list items are carried over; everything else (images, tables, footnotes, headers/footers) is dropped. Only .docx is supported (the old .doc format is not).</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">Word documents (.docx) only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+
+<fieldset class="options"><legend>Options</legend>
+<p>No options to choose — the document's text is extracted (headings H1–H3, paragraphs, list items) and laid out on A4 pages.</p>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">Convert to PDF</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add one .docx file (max 50 MB).</li>
+<li>Click <strong>Convert to PDF</strong>.</li>
+<li>Download the PDF — check it, because formatting, images and tables are simplified.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>Will the PDF look exactly like my Word document?</dt>
+<dd>No — this is a text-based conversion. Text and heading levels are preserved; formatting, images, tables and charts are simplified or dropped. For a pixel-perfect result, use Word's own Export to PDF.</dd>
+<dt>Which Word files work?</dt>
+<dd>Modern .docx files. The old binary .doc format is not supported by this tool.</dd>
+<dt>Is my file uploaded?</dt>
+<dd>No. Text extraction (mammoth) and PDF creation (@cantoo/pdf-lib) run in your browser.</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../pdf-to-word/">PDF to Word</a></li>
+<li><a href="../excel-to-pdf/">Excel to PDF</a></li>
+<li><a href="../powerpoint-to-pdf/">PowerPoint to PDF</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-convert.js"></script>
+<script src="../../assets/js/tool-word-to-pdf.js"></script>
+</body>
+</html>

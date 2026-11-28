@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to Word Converter — Free, In-Browser &mdash; DocuTools</title>
+<meta name="description" content="Convert PDF to an editable Word (.docx) document in your browser. Text extraction with heading detection. Scanned PDFs are flagged honestly — no OCR, no invented text.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/pdf-to-word/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="PDF to Word Converter — Free, In-Browser &mdash; DocuTools">
+<meta property="og:description" content="Convert PDF to an editable Word (.docx) document in your browser. Text extraction with heading detection. Scanned PDFs are flagged honestly — no OCR, no invented text.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/pdf-to-word/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; PDF to Word</nav>
+<h1>PDF to Word</h1>
+<p class="lede">Turn a PDF into an editable .docx file. Text is extracted page by page, with large text recognised as headings.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> This is TEXT extraction, not a layout clone. Complex layouts, tables, columns and multi-column text may need manual tidying. Scanned / image-only PDFs contain no extractable text: if fewer than ~50 characters are found, you get a clear warning and the DOCX contains a notice page instead of invented text. No OCR is attempted in this version.</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">PDF files only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+
+<fieldset class="options"><legend>Options</legend>
+<p>No options to choose — the converter extracts the text of every page, in order, and recognises large text as headings (H1/H2). The output is a standard .docx file.</p>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">Convert to Word</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add one PDF file (max 50 MB).</li>
+<li>Click <strong>Convert to Word</strong>.</li>
+<li>If the PDF is scanned, read the warning — the DOCX will contain a notice, not guessed text.</li>
+<li>Download the .docx file and edit it in Word, Google Docs or LibreOffice.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>Will the Word file look exactly like the PDF?</dt>
+<dd>No. This is text extraction: the words and approximate headings are preserved, but exact layout, tables and columns are not. Complex documents need manual formatting afterwards.</dd>
+<dt>My PDF is a scan. What happens?</dt>
+<dd>You get a clear warning and a DOCX containing a notice page. No text is invented, and no OCR is attempted in this version — you need an OCR tool for scanned pages.</dd>
+<dt>Is my file uploaded?</dt>
+<dd>No. Conversion runs in your browser (pdf.js for extraction, the docx library for the .docx). Your file never leaves your device.</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../pdf-to-excel/">PDF to Excel</a></li>
+<li><a href="../word-to-pdf/">Word to PDF</a></li>
+<li><a href="../pdf-to-jpg/">PDF to JPG</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-convert.js"></script>
+<script src="../../assets/js/tool-pdf-to-word.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optimize PDF for Web — Free, In-Browser &mdash; DocuTools</title>
+<meta name="description" content="Optimize a PDF for fast web use: re-save with compressed object streams and remove metadata, in your browser. Honest sizes shown; no linearization claim.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/optimize-pdf-for-web/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Optimize PDF for Web — Free, In-Browser &mdash; DocuTools">
+<meta property="og:description" content="Optimize a PDF for fast web use: re-save with compressed object streams and remove metadata, in your browser. Honest sizes shown; no linearization claim.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/optimize-pdf-for-web/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; Optimize PDF for Web</nav>
+<h1>Optimize PDF for Web</h1>
+<p class="lede">Prepare a PDF for web publishing: compact re-save, metadata removed, real sizes shown.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> Same honest engine as Compress PDF: the file is re-saved with compressed object streams and metadata is removed. Embedded images are preserved unchanged. Important: this tool does NOT linearize the PDF, so browser “fast web view” (byte-serving) is not provided — any page claiming otherwise would be misleading. Expect 10–30% off text-heavy PDFs and 0–8% off scanned/image-heavy ones.</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">PDF files only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+
+<fieldset class="options"><legend>Options</legend>
+<p><strong>Preset: Web.</strong> Re-save with compressed object streams, remove document metadata, and keep the smaller of two serialisations. No linearization (“fast web view”) is applied — pdf-lib cannot linearize a PDF.</p>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">Optimize for Web</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add one PDF file (max 50 MB).</li>
+<li>Click <strong>Optimize for Web</strong>.</li>
+<li>Check the real before/after sizes, then download the optimized file.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>Does this enable “fast web view”?</dt>
+<dd>No. Fast web view needs a linearized PDF, which pdf-lib cannot produce. This tool compacts the file structure and removes metadata only, and says so instead of claiming linearization.</dd>
+<dt>Why did my PDF barely shrink?</dt>
+<dd>Most of its size is probably embedded images, which this tool preserves unchanged. Text-heavy PDFs usually shrink 10–30%; scanned/image-heavy PDFs 0–8%.</dd>
+<dt>Is the file still a normal PDF?</dt>
+<dd>Yes — a standard PDF that opens in any reader. Only the internal storage is compacted and metadata removed.</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../compress-pdf/">Compress PDF</a></li>
+<li><a href="../reduce-pdf-image-size/">Reduce PDF Image Size</a></li>
+<li><a href="../pdf-page-size-checker/">PDF Page Size Checker</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-compress.js"></script>
+<script src="../../assets/js/tool-optimize-pdf-for-web.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Page Numbers to PDF — Free, In-Browser &mdash; DocuTools</title>
+<meta name="description" content="Add page numbers to a PDF in your browser. Choose position, format (Page N, N, Page N of M), start number and font size. Free, no upload.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/add-page-numbers/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Add Page Numbers to PDF — Free, In-Browser &mdash; DocuTools">
+<meta property="og:description" content="Add page numbers to a PDF in your browser. Choose position, format (Page N, N, Page N of M), start number and font size. Free, no upload.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/add-page-numbers/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; Add Page Numbers</nav>
+<h1>Add Page Numbers</h1>
+<p class="lede">Stamp page numbers onto every page of a PDF — bottom-centre, bottom-right or top-right, in the format you choose.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> Numbers are drawn onto the pages as new text — the original content is not changed, but the numbers cannot be removed again by this tool. The number is placed inside the page margin (30 pt from the edge); on pages with edge-to-edge content it may overlap. Password-protected PDFs cannot be processed.</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">PDF files only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+
+<fieldset class="options"><legend>Options</legend>
+<div class="field"><label for="posSel">Position</label><select id="posSel"><option value="bottom-centre">Bottom centre</option><option value="bottom-right">Bottom right</option><option value="top-right">Top right</option></select></div>
+<div class="field"><label for="fmtSel">Format</label><select id="fmtSel"><option value="page-n">Page N</option><option value="n">N</option><option value="n-of-m">Page N of M</option></select></div>
+<div class="field"><label for="startInput">Start number</label><input type="number" id="startInput" value="1" min="1" step="1"><p class="hint">First page is numbered with this value (use it to continue numbering from a previous file).</p></div>
+<div class="field"><label for="sizeInput">Font size (pt)</label><input type="number" id="sizeInput" value="11" min="8" max="24" step="1"></div>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">Add Page Numbers</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add one PDF file (max 50 MB).</li>
+<li>Choose the position, format, start number and font size.</li>
+<li>Click <strong>Add Page Numbers</strong>.</li>
+<li>Download the numbered PDF.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>What does “Page N of M” count?</dt>
+<dd>M is the last page number: start number + page count − 1. With start 1, a 10-page PDF reads “Page 3 of 10”.</dd>
+<dt>Can I number only some pages?</dt>
+<dd>This tool numbers every page. To number a subset, split the PDF first, number the part, and merge it back.</dd>
+<dt>Is my file uploaded?</dt>
+<dd>No. Numbering runs entirely in your browser.</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../add-text-watermark/">Add Text Watermark</a></li>
+<li><a href="../pdf-page-size-checker/">PDF Page Size Checker</a></li>
+<li><a href="../organize-pdf/">Organize PDF</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-pdf.js"></script>
+<script src="../../assets/js/tool-add-page-numbers.js"></script>
+</body>
+</html>

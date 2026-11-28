@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Metadata Viewer — Free, Read PDF Properties Online &mdash; DocuTools</title>
+<meta name="description" content="View a PDF's metadata in your browser: title, author, subject, keywords, creator, producer, dates, page count and size. Missing fields honestly shown as Not set.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/pdf-metadata-viewer/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="PDF Metadata Viewer — Free, Read PDF Properties Online &mdash; DocuTools">
+<meta property="og:description" content="View a PDF's metadata in your browser: title, author, subject, keywords, creator, producer, dates, page count and size. Missing fields honestly shown as Not set.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/pdf-metadata-viewer/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; PDF Metadata Viewer</nav>
+<h1>PDF Metadata Viewer</h1>
+<p class="lede">Read a PDF's hidden properties — title, author, dates, producer and more. Anything absent is shown as “Not set”, never guessed.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> Only real PDF files are accepted. This tool READS metadata — it does not edit it. Fields the file never had are shown as “Not set”. Dates are shown exactly as stored in the file.</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">PDF files only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+
+<fieldset class="options"><legend>Options</legend>
+<p>No options — every metadata field the file carries is listed.</p>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">View Metadata</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add one PDF file (max 50 MB).</li>
+<li>Click <strong>View Metadata</strong>.</li>
+<li>Read the table — fields the file does not have say “Not set”.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>What does “Not set” mean?</dt>
+<dd>The PDF simply has no value stored for that field. Nothing is guessed or filled in.</dd>
+<dt>Can I edit the metadata here?</dt>
+<dd>No — this tool only reads metadata. Use Compress PDF (Strong/Maximum) to strip metadata from a copy.</dd>
+<dt>Is my file uploaded?</dt>
+<dd>No. Reading runs entirely in your browser.</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../pdf-page-counter/">PDF Page Counter</a></li>
+<li><a href="../pdf-page-size-checker/">PDF Page Size Checker</a></li>
+<li><a href="../compress-pdf/">Compress PDF</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-pdf.js"></script>
+<script src="../../assets/js/tool-pdf-metadata-viewer.js"></script>
+</body>
+</html>

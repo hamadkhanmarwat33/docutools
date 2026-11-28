@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Page Size Checker — Free, A4 / Letter / Legal &mdash; DocuTools</title>
+<meta name="description" content="Check every page size in a PDF: points, millimetres, inches and named sizes (A4, Letter, Legal…). Free, in-browser, no upload.">
+<link rel="canonical" href="https://docutools.pages.dev/tools/pdf-page-size-checker/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="PDF Page Size Checker — Free, A4 / Letter / Legal &mdash; DocuTools">
+<meta property="og:description" content="Check every page size in a PDF: points, millimetres, inches and named sizes (A4, Letter, Legal…). Free, in-browser, no upload.">
+<meta property="og:url" content="https://docutools.pages.dev/tools/pdf-page-size-checker/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/tools.css">
+</head>
+<body>
+<header class="tool-header container"><a href="../../">DocuTools</a><nav><a href="../../">Home</a><a href="../">All tools</a></nav></header>
+<main class="container tool-page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../">Tools</a> &rsaquo; PDF Page Size Checker</nav>
+<h1>PDF Page Size Checker</h1>
+<p class="lede">See every page's exact size in points, millimetres and inches — with the named size (A4, Letter, Legal…) wherever it matches.</p>
+<div class="alert alert-warning" role="note"><strong>Honest limits:</strong> Only real PDF files are accepted. Sizes are read from the PDF's own page boxes. A page is only NAMED (e.g. “A4”) when its dimensions match that size within 2 pt; anything else is shown with its exact measurements and no name is guessed.</div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+<p class="dropzone-hint">Drag &amp; drop your file(s) here, or</p>
+<p class="dropzone-sub">PDF files only &middot; Max 50 MB per file</p>
+<button type="button" class="btn btn-secondary" id="browseBtn">Browse files</button>
+</div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+<p class="file-count" id="fileCount"></p>
+<div class="file-list" id="fileList"></div>
+
+<fieldset class="options"><legend>Options</legend>
+<p>No options — every page is measured and listed.</p>
+</fieldset>
+<div id="alertBox"></div>
+<button type="button" class="btn btn-primary btn-block" id="processBtn">Check Page Sizes</button>
+<div class="progress" hidden><div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+<p class="progress-text" id="progressText"></p>
+<section class="result-panel" id="resultPanel" hidden>
+<h2>Result</h2>
+<div id="resultInfo"></div>
+<div class="result-actions">
+<button type="button" class="btn btn-primary" id="downloadBtn" hidden>Download</button>
+<button type="button" class="btn btn-secondary" id="startAgainBtn">Start again</button>
+</div>
+</section>
+
+<section class="privacy-note"><p>Your files are processed in your browser whenever supported. We do not upload your documents to our servers.</p></section>
+<section class="how-to"><h2>How to use</h2><ol>
+<li>Add one PDF file (max 50 MB).</li>
+<li>Click <strong>Check Page Sizes</strong>.</li>
+<li>Read the per-page table — points, mm, inches and the named size where it matches.</li>
+</ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl>
+<dt>Why does my page have no name?</dt>
+<dd>Its dimensions do not match a standard size (A4, Letter, Legal, A3, A5, Tabloid, Executive) within 2 pt. The exact measurements are still shown.</dd>
+<dt>What is a “point”?</dt>
+<dd>The PDF's own unit: 1 point = 1/72 inch. A4 is 595.28 × 841.89 pt (210 × 297 mm).</dd>
+<dt>Is my file uploaded?</dt>
+<dd>No. Measuring runs entirely in your browser.</dd>
+</dl></section>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><ul>
+<li><a href="../pdf-page-counter/">PDF Page Counter</a></li>
+<li><a href="../pdf-metadata-viewer/">PDF Metadata Viewer</a></li>
+<li><a href="../add-page-numbers/">Add Page Numbers</a></li>
+</ul></nav>
+</main>
+<script src="../../assets/js/lib-loader.js"></script>
+<script src="../../assets/js/tool-common.js"></script>
+<script src="../../assets/js/tool-pdf.js"></script>
+<script src="../../assets/js/tool-pdf-page-size-checker.js"></script>
+</body>
+</html>
