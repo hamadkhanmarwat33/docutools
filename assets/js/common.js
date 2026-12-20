@@ -55,7 +55,7 @@
 /* Google Analytics 4 (free) — set MEASUREMENT_ID to the site's G-XXXXXXXXXX
    stream ID from analytics.google.com to activate. Empty = no tracking. */
 (function () {
-  var MEASUREMENT_ID = ""; /* TODO(owner): paste G- ID here */
+  var MEASUREMENT_ID = "G-7V64VNHC6G";
   if (!MEASUREMENT_ID) return;
   var s = document.createElement("script");
   s.async = true;
